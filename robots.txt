@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hany-magdy.github.io/sitemap.xml
