@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="Hany Magdy — Graphic designer in Cairo. Branding, social media and print design. 6+ years, clients across Egypt and the Gulf.">
 <link rel="canonical" href="https://hany-magdy.github.io/"><meta property="og:type" content="website"><meta property="og:title" content="Hany Magdy — Graphic Designer, Cairo"><meta property="og:description" content="Hany Magdy, graphic designer in Cairo. Branding, social media and print design."><meta property="og:url" content="https://hany-magdy.github.io/"><link rel="icon" type="image/png" href="images/favicon.png">
 <title>Hany Magdy — Graphic Designer, Cairo</title>
@@ -23,9 +23,7 @@
   --line:#e7e0d6; --card:#fff;
   --radius:18px;
 }
-@media (prefers-color-scheme: dark){
-:root{ --paper:#0f1c2a; --paper-2:#132636; --ink:#eef2f5; --muted:#a9b8c6; --line:#243a4f; --card:#162c40; }
-}
+/*DARKLOCK*/:root{ --paper:#0f1c2a; --paper-2:#132636; --ink:#eef2f5; --muted:#a9b8c6; --line:#243a4f; --card:#162c40; }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
@@ -170,9 +168,7 @@ section{padding:72px 0}
 .tl{margin-top:30px;border-top:1px solid var(--line)}
 .tlrow{display:grid;grid-template-columns:170px 1fr 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .tlrow b{font-family:"DM Serif Display",serif;font-size:22px;color:var(--navy)}
-@media (prefers-color-scheme: dark){
-.tlrow b{color:#fff}
-}
+/*DARKLOCK*/.tlrow b{color:#fff}
 /* about — mirrors his original site's About section: navy band, photo beside the text, orange label + subtitle, big serif name */
 #about{background:var(--navy);color:#fff;padding:0}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,60px);align-items:center;padding:clamp(48px,7vw,80px) 0}
