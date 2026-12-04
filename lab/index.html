@@ -1003,7 +1003,7 @@ render=function(filter){
   tr.style.setProperty('--tkd',Math.max(40,list.length*4)+'s');
   if('IntersectionObserver' in window){if(window.__tio)window.__tio.disconnect();window.__tio=new IntersectionObserver(function(e){grid.classList.toggle('off',!e[0].isIntersecting);});window.__tio.observe(grid);}
 };
-render(curFilter);
+render('all');
 })();
 </script>
 </body>
