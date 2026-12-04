@@ -454,7 +454,8 @@ html[lang="ar"] .ddp a span{font-size:14px!important}
 .tkbar button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;min-height:44px;padding:0 18px;font-weight:700;cursor:pointer;font-family:inherit}
 .ticker{overflow:hidden;direction:ltr}
 .ttrack{display:flex;gap:20px;width:max-content;will-change:transform;backface-visibility:hidden;animation:tkm var(--tkd,60s) linear infinite;animation-direction:var(--tkdir,normal)}
-.ticker:hover .ttrack,.ticker:focus-within .ttrack,.ticker.paused .ttrack{animation-play-state:paused}
+.ticker.paused .ttrack{animation-play-state:paused}
+@media (hover:hover) and (pointer:fine){.ticker:hover .ttrack,.ticker:focus-within .ttrack{animation-play-state:paused}}
 @keyframes tkm{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .ticker.off .ttrack{animation-play-state:paused}
 .tcard{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;padding:0;cursor:pointer;font-family:inherit;color:inherit;display:flex;flex-direction:column;max-width:380px;contain:layout paint}
@@ -982,8 +983,11 @@ grid.parentNode.insertBefore(bar,grid);
 function setDir(){grid.style.setProperty('--tkdir',dirRev?'reverse':'normal');}
 bar.querySelector('.tkd').addEventListener('click',function(){dirRev=!dirRev;setDir();});
 bar.querySelector('.tkp').addEventListener('click',function(){paused=!paused;grid.classList.toggle('paused',paused);});
-grid.addEventListener('touchstart',function(){clearTimeout(tm);grid.classList.add('paused');},{passive:true});
+var tx=0,ty=0;
+grid.addEventListener('touchstart',function(e){clearTimeout(tm);var t=e.touches[0];tx=t.clientX;ty=t.clientY;grid.classList.add('paused');},{passive:true});
+grid.addEventListener('touchmove',function(e){var t=e.touches[0];if(Math.abs(t.clientX-tx)>6||Math.abs(t.clientY-ty)>6){clearTimeout(tm);if(!paused)grid.classList.remove('paused');}},{passive:true});
 grid.addEventListener('touchend',function(){clearTimeout(tm);tm=setTimeout(function(){if(!paused)grid.classList.remove('paused');},1800);},{passive:true});
+grid.addEventListener('touchcancel',function(){clearTimeout(tm);if(!paused)grid.classList.remove('paused');},{passive:true});
 render=function(filter){
   grid.innerHTML='';grid.className='ticker';setDir();
   var tr=document.createElement('div');tr.className='ttrack';
