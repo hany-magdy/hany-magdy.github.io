@@ -945,7 +945,7 @@ document.getElementById('langToggle').addEventListener('click',function(){
   });
   function count(t){
     var n=+t.getAttribute('data-cnt'),s=t.getAttribute('data-suf')||'',st=null;
-    function f(ts){ if(st===null)st=ts; var p=Math.min(1,(ts-st)/2800),e=1-Math.pow(1-p,4); t.textContent=Math.round(n*e)+(p>=1?s:''); if(p<1) requestAnimationFrame(f); }
+    function f(ts){ if(st===null)st=ts; var p=Math.min(1,(ts-st)/2800),e=1-Math.pow(1-p,4); var v=Math.round(n*e); if(n>2&&v<2)v=2; t.textContent=v+(p>=1?s:''); if(p<1) requestAnimationFrame(f); }
     requestAnimationFrame(f);
   }
   if(nums.length&&!reduce&&'IntersectionObserver' in window){
