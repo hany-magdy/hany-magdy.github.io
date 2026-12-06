@@ -779,6 +779,7 @@ f();s.classList.add('gqjs');if('IntersectionObserver' in window){var io=new Inte
       <p id="mDesc" class="muted" style="margin:0;max-width:70ch"></p>
       <div class="gal-stage">
         <img id="mImg" src="images/b-rui-brew-00.jpg" alt="Selected project image">
+        <video id="mVid" controls muted loop playsinline preload="metadata" style="display:none;max-width:100%;max-height:80vh;margin:0 auto;background:#000"></video>
         <button class="gal-nav gal-prev" id="mPrev" type="button" aria-label="Previous image">‹</button>
         <button class="gal-nav gal-next" id="mNext" type="button" aria-label="Next image">›</button>
       </div>
@@ -796,7 +797,7 @@ var projects=[
  {slug:"portfolio-2025",title:"Portfolio 2025",cat:"portfolio",catLabel:"Portfolio · 2025",pre:"smart-portfolio",count:40,desc:"Hany Magdy, Graphic Designer. Portfolio 2025, all 40 pages."},
  {slug:"rui-brew",title:"Rui Brew",cat:"branding",catLabel:"Branding · Case study",pre:"rui-brew",count:16,desc:"Full coffee brand identity: logo, colour, type and brand imagery for packaging and social."},
  {slug:"splasho",title:"Splasho",cat:"branding",catLabel:"Branding",pre:"splasho",count:14,desc:"Fresh, playful branding for a splash-care product — identity built for shelf and feed."},
- {slug:"clarena",title:"Clarena",cat:"social",catLabel:"Branding & social media",pre:"clarena",count:38,desc:"Skincare branding and social content system — the largest single-client gallery in the portfolio."},
+ {slug:"clarena",title:"Clarena",cat:"social",catLabel:"Branding & social media",pre:"clarena",count:38,add:["images/b-clarena-38.jpg","images/b-clarena-39.jpg","images/b-clarena-40.jpg","images/b-clarena-41.jpg","images/b-clarena-42.jpg","images/b-clarena-43.jpg","images/b-clarena-44.jpg","images/b-clarena-45.jpg","images/b-clarena-46.jpg","images/b-clarena-47.jpg","images/b-clarena-48.jpg","images/b-clarena-49.jpg","images/b-clarena-50.jpg","images/b-clarena-51.jpg","images/b-clarena-52.jpg","images/b-clarena-53.jpg","images/clarena-motion.mp4","images/b-clarena-54.jpg","images/b-clarena-55.jpg"],desc:"Skincare branding and social content system — the largest single-client gallery in the portfolio."},
  {slug:"smart-vision",title:"Smart Vision",cat:"social",catLabel:"Social media & events",pre:"smart-vision",count:17,desc:"Social media and event design for Smart Vision, including forex & trading event coverage."},
  {slug:"food-social",title:"Food and supplements",cat:"social",catLabel:"Social media",pre:"food-social",count:17,desc:"Social media designs for food and supplement brands — product-led posts built for the feed."},
  {slug:"soul-fitness",title:"Soul Fitness",cat:"social",catLabel:"Social media",gal:["images/b-soul-fitness-00.jpg", "images/b-soul-fitness-01.jpg", "images/b-soul-fitness-02.jpg", "images/p11.jpg", "images/p23.jpg", "images/b-gym-social-06.jpg", "images/b-gym-social-07.jpg", "images/b-gym-social-08.jpg", "images/b-gym-social-09.jpg", "images/b-gym-social-12.jpg", "images/b-gym-social-13.jpg", "images/b-gym-social-14.jpg", "images/b-gym-social-15.jpg"],desc:"High-energy fitness social posts — bold type and strong imagery for daily feeds."},
@@ -818,7 +819,8 @@ var projects=[
 ];
 function galList(p){
   if(p.gal) return p.gal;
-  var a=[]; for(var i=0;i<p.count;i++){ a.push('images/b-'+p.pre+'-'+(i<10?'0':'')+i+'.jpg'); } return a;
+  var a=[]; for(var i=0;i<p.count;i++){ a.push('images/b-'+p.pre+'-'+(i<10?'0':'')+i+'.jpg'); }
+  if(p.add) a=a.concat(p.add); return a;
 }
 function coverOf(p){ var g=galList(p); return g[p.cover||0]; }
 var grid=document.getElementById('workGrid');
@@ -826,7 +828,7 @@ function render(filter){
   grid.innerHTML='';
   projects.filter(function(p){return filter==='all'||p.cat===filter;}).forEach(function(p){
     var b=document.createElement('button'); b.type='button'; b.className='workcard';
-    b.innerHTML='<img loading="lazy" src="'+coverOf(p)+'" alt="'+p.title+' — '+p.catLabel+' by Hany Magdy"><div class="pad"><span class="tag">'+p.catLabel+'</span><h3>'+p.title+'</h3><p>'+p.desc+'</p><div class="meta"><span data-en="'+galList(p).length+' images" data-ar="'+galList(p).length+' صورة">'+galList(p).length+' images</span><span>Hany Magdy</span></div></div>';
+    b.innerHTML='<img loading="lazy" src="'+coverOf(p)+'" alt="'+p.title+' — '+p.catLabel+' by Hany Magdy"><div class="pad"><span class="tag">'+p.catLabel+'</span><h3>'+p.title+'</h3><p>'+p.desc+'</p><div class="meta"><span data-en="'+galList(p).filter(function(s){return !/\.mp4$/i.test(s);}).length+' images" data-ar="'+galList(p).filter(function(s){return !/\.mp4$/i.test(s);}).length+' صورة">'+galList(p).filter(function(s){return !/\.mp4$/i.test(s);}).length+' images</span><span>Hany Magdy</span></div></div>';
     b.addEventListener('click',function(){openProject(p);});
     grid.appendChild(b);
   });
@@ -846,6 +848,10 @@ function showImg(i){
   var g=galList(curProj);
   curIdx=((i%g.length)+g.length)%g.length;
   var img=document.getElementById('mImg');
+  var vid=document.getElementById('mVid');
+  var isVid=/\.mp4$/i.test(g[curIdx]);
+  if(isVid){ img.style.display='none'; img.removeAttribute('src'); vid.style.display='block'; if(vid.getAttribute('src')!==g[curIdx]){ vid.src=g[curIdx]; } vid.play().catch(function(){}); }
+  else { vid.pause(); vid.style.display='none'; vid.removeAttribute('src'); img.style.display=''; }
   img.src=g[curIdx];
   img.alt=curProj.title+' — image '+(curIdx+1)+' of '+g.length;
   document.getElementById('mCount').textContent=(curIdx+1)+' / '+g.length;
@@ -860,13 +866,13 @@ function openProject(p){
   document.getElementById('mTag').textContent=p.catLabel;
   document.getElementById('mTitle').textContent=p.title;
   document.getElementById('mDesc').textContent=p.desc;
-  document.getElementById('mMeta').textContent=g.length+' images · Designer: Hany Magdy';
+  document.getElementById('mMeta').textContent=g.filter(function(s){return !/\.mp4$/i.test(s);}).length+' images · Designer: Hany Magdy';
   document.getElementById('mWa').href='https://wa.me/201274648114?text='+encodeURIComponent('Hi Hany, I saw "'+p.title+'" in your portfolio and I would like something similar.');
   var tw=document.getElementById('mThumbs'); tw.innerHTML='';
   g.forEach(function(src,i){
     var tb=document.createElement('button'); tb.type='button';
     tb.setAttribute('aria-label','View image '+(i+1));
-    tb.innerHTML='<img loading="lazy" src="'+src+'" alt="">';
+    tb.innerHTML='<img loading="lazy" src="'+(/\.mp4$/i.test(src)?src.replace(/\.mp4$/,'.jpg'):src)+'" alt="">';
     tb.addEventListener('click',function(){showImg(i);});
     tw.appendChild(tb);
   });
@@ -1084,7 +1090,7 @@ renderTicker=function(filter){
   if(!list.length){tk.className='';tk.innerHTML='<p class="muted">No projects in this filter yet.</p>';return;}
   [0,1].forEach(function(copy){
     list.forEach(function(p){
-      var n=galList(p).length;
+      var n=galList(p).filter(function(s){return !/\.mp4$/i.test(s);}).length;
       var b=document.createElement('button');b.type='button';b.className='tcard'+(copy?' dup':'');
       if(copy){b.tabIndex=-1;b.setAttribute('aria-hidden','true');}
       b.innerHTML='<img decoding="async" src="'+coverOf(p)+'" alt="'+(copy?'':p.title+' \u2014 '+p.catLabel+' by Hany Magdy')+'"><div class="pad"><span class="tag">'+p.catLabel+'</span><h3>'+p.title+'</h3><p>'+p.desc+'</p><div class="meta"><span data-en="'+n+' images" data-ar="'+n+' \u0635\u0648\u0631\u0629">'+(window.ar?n+' \u0635\u0648\u0631\u0629':n+' images')+'</span><span>Hany Magdy</span></div></div>';
